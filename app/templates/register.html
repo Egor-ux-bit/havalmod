@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — {{ brand }}{% endblock %}
+{% block content %}
+<div class="auth">
+  <h1>✨ Регистрация</h1>
+  <form method="post" action="/register" class="form">
+    <label>Имя<input type="text" name="name" required maxlength="80" placeholder="Как к вам обращаться"></label>
+    <label>E-mail<input type="email" name="email" required placeholder="you@example.com"></label>
+    <label>Пароль<input type="password" name="password" required minlength="6"></label>
+    <label>Пароль ещё раз<input type="password" name="password2" required minlength="6"></label>
+    <button class="btn" type="submit">🚀 Зарегистрироваться</button>
+  </form>
+  <p class="muted">Уже есть аккаунт? <a href="/login">🔑 Войти</a></p>
+</div>
+{% endblock %}
