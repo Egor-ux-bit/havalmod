@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_mirror" android:icon="@drawable/ic_mirror" android:title="Зеркало" />
-    <item android:id="@+id/nav_remote" android:icon="@drawable/ic_remote" android:title="Пульт" />
-    <item android:id="@+id/nav_keyboard" android:icon="@drawable/ic_keyboard" android:title="Клавиатура" />
-    <item android:id="@+id/nav_settings" android:icon="@drawable/ic_settings" android:title="Настройки" />
-</menu>
