@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: havalmod-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: HMOD_BRAND
+        value: M6 Mod
+      - key: HMOD_ADMIN_EMAIL
+        value: admin@local
+      - key: HMOD_ADMIN_PASSWORD
+        sync: false
+      - key: HMOD_CORS
+        value: "*"
+
+  - type: web
+    name: havalmod-site
+    runtime: static
+    plan: free
+    buildCommand: sh build_site.sh
+    staticPublishPath: ./site
+    envVars:
+      - key: API_HOST
+        fromService:
+          type: web
+          name: havalmod-api
+          property: host
